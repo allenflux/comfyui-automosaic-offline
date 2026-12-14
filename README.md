@@ -1,25 +1,20 @@
-# automosaic
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="AutoMosaic · 检测视频中的指定目标并添加马赛克"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
 
 用 YOLO 检测目标，并在检测区域叠加马赛克。可先用单张图片检查覆盖范围，再选择图像序列或视频节点处理整段素材。
 
-[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["加载检测模型"] --> B["选择目标类别"] --> C["设置马赛克像素大小"] --> D["检查画面遮挡范围"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![加载检测模型 → 选择目标类别 → 设置马赛克像素大小 → 检查画面遮挡范围](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.6**　·　**3** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-automosaic-offline@1.0.6 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-automosaic-offline@1.0.6 --mode local --no-deps --exi
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -45,17 +40,7 @@ comfy node install comfyui-automosaic-offline@1.0.6 --mode local --no-deps --exi
 
 工作流标识 `MosaicImageNode_YOLO_Supervision`　·　菜单 `Video Processing/Mosaic`
 
-```mermaid
-flowchart LR
-    N["Mosaic Image (YOLO + Supervision)"]
-    A["model · COMBO<br/>classes_to_detect · STRING<br/>confidence_threshold · FLOAT<br/>iou_threshold · FLOAT<br/>另有 3 项"] -->|必填| N
-    B["optional_images · IMAGE<br/>image_folder_path · STRING"] -->|可选| N
-    N -->|输出| Z["processed_images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mosaic Image (YOLO + Supervision) · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -78,17 +63,7 @@ flowchart LR
 
 工作流标识 `MosaicImageSequenceNode_YOLO_Supervision`　·　菜单 `Video Processing/Mosaic`
 
-```mermaid
-flowchart LR
-    N["Mosaic Image Sequence (YOLO + Supervision)"]
-    A["images · IMAGE<br/>model · COMBO<br/>classes_to_detect · STRING<br/>confidence_threshold · FLOAT<br/>另有 5 项"] -->|必填| N
-    B["audio · AUDIO"] -->|可选| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mosaic Image Sequence (YOLO + Supervision) · 接线图](docs-cn/art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -111,15 +86,7 @@ flowchart LR
 
 工作流标识 `MosaicVideoNode_YOLO_Supervision`　·　菜单 `Video Processing/Mosaic`
 
-```mermaid
-flowchart LR
-    N["Mosaic Video (YOLO + Supervision)"]
-    A["video_path · STRING<br/>model · COMBO<br/>classes_to_detect · STRING<br/>confidence_threshold · FLOAT<br/>另有 4 项"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mosaic Video (YOLO + Supervision) · 接线图](docs-cn/art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -133,6 +100,10 @@ flowchart LR
 | 必填 | `batch_size` | `INT` | 1 ～ 128 |
 
 可作为工作流执行终点。
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
