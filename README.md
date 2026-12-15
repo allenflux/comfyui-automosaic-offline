@@ -1,42 +1,62 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="AutoMosaic · 检测视频中的指定目标并添加马赛克"></h1>
+# AutoMosaic
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-用 YOLO 检测目标，并在检测区域叠加马赛克。可先用单张图片检查覆盖范围，再选择图像序列或视频节点处理整段素材。
+## 简介
 
-## 使用示例
+用 YOLO 检测目标，并在检测区域叠加马赛克。
 
-![加载检测模型 → 选择目标类别 → 设置马赛克像素大小 → 检查画面遮挡范围](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 支持图片、帧序列和视频文件
+- 按目标类别、置信度与 IoU 阈值筛选检测框
+- 单独设置马赛克块大小和处理批量
+
+<a name="catalog"></a>
+
+[查看全部 3 个节点及接线图](#ports)
+
+## 示例
+
+<details>
+<summary>给视频中的指定目标打码</summary>
+
+相关节点　[Mosaic Video (YOLO + Supervision)](#node-3)
+
+![给视频中的指定目标打码](docs-cn/art/workflow.svg)
+
+![Mosaic Video (YOLO + Supervision) 接线图](docs-cn/art/node-003.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [Mosaic Video (YOLO + Supervision)](#node-3)。
+
+用 YOLO 检测指定类别的目标，在检测区域叠加马赛克。先用单帧确认遮挡范围与像素块大小，再处理完整视频或图像序列。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.6**　·　**3** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-automosaic-offline@1.0.6 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Mosaic Image (YOLO + Supervision)**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Mosaic Video (YOLO + Supervision)`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Mosaic Image (YOLO + Supervision)](#node-1) | `MosaicImageNode_YOLO_Supervision` | 7 / 2 | `IMAGE` |
-| [Mosaic Image Sequence (YOLO + Supervision)](#node-2) | `MosaicImageSequenceNode_YOLO_Supervision` | 9 / 1 | 执行终点 |
-| [Mosaic Video (YOLO + Supervision)](#node-3) | `MosaicVideoNode_YOLO_Supervision` | 8 / 0 | 执行终点 |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### Mosaic Image (YOLO + Supervision)
+<details>
+<summary>Mosaic Image (YOLO + Supervision)</summary>
 
 工作流标识 `MosaicImageNode_YOLO_Supervision`　·　菜单 `Video Processing/Mosaic`
 
@@ -57,9 +77,12 @@ comfy node install comfyui-automosaic-offline@1.0.6 --mode local --no-deps --exi
 
 可作为工作流执行终点。
 
+</details>
+
 <a name="node-2"></a>
 
-### Mosaic Image Sequence (YOLO + Supervision)
+<details>
+<summary>Mosaic Image Sequence (YOLO + Supervision)</summary>
 
 工作流标识 `MosaicImageSequenceNode_YOLO_Supervision`　·　菜单 `Video Processing/Mosaic`
 
@@ -80,9 +103,12 @@ comfy node install comfyui-automosaic-offline@1.0.6 --mode local --no-deps --exi
 
 可作为工作流执行终点。
 
+</details>
+
 <a name="node-3"></a>
 
-### Mosaic Video (YOLO + Supervision)
+<details>
+<summary>Mosaic Video (YOLO + Supervision)</summary>
 
 工作流标识 `MosaicVideoNode_YOLO_Supervision`　·　菜单 `Video Processing/Mosaic`
 
@@ -101,13 +127,13 @@ comfy node install comfyui-automosaic-offline@1.0.6 --mode local --no-deps --exi
 
 可作为工作流执行终点。
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
